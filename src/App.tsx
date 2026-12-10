@@ -142,8 +142,8 @@ export default function App() {
           <div className="auth-panel">
             <div className="auth-intro">
               <span className="eyebrow">WELCOME TO NOBLE TRUST</span>
-              <h2>Sign in to your demo.</h2>
-              <p>Enter your demo email address and password to continue.</p>
+              <h2>Sign in</h2>
+              <p>Enter your email address and password to continue.</p>
             </div>
             <div className="auth-cards">
               <form className="auth-card demo-login-form" autoComplete="off" onSubmit={event => { event.preventDefault(); signIn(); }}>
