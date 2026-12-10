@@ -1,10 +1,13 @@
-Noble Trust Financial — interface prototype
+# Noble Trust Financial — interface preview
 
-This is a static, responsive frontend prototype. It contains sample account data only.
-It does not authenticate users or connect to a bank, payment processor, database, or real financial accounts.
-Do not enter real passwords or financial information.
+This repository contains a responsive, illustrative banking-interface prototype. It is not a bank and does not provide real accounts, deposits, transfers, payments, custody, or financial services.
 
-Deployment:
-- Extract this folder.
-- Upload index.html and README.txt to the GitHub repository root, or drag the folder contents into Netlify Drop.
-- For a GitHub-connected Netlify site, use the repository root as the base directory and leave the build command blank; publish directory is ".".
+## Netlify deployment
+Build command: `npm run build`
+Publish directory: `dist`
+
+The demo sign-in function requires Netlify environment variables:
+- `DEMO_EMAIL`
+- `DEMO_PASSWORD_SHA256` (SHA-256 digest of the demo password)
+
+Do not commit credentials or password hashes to this repository.
