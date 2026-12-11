@@ -264,8 +264,8 @@ export default function App() {
         </nav>
         <article>
           <div className="intro">
-            <small>PRIVATE CLIENT EXPERIENCE</small>
-            <h1>{tab === 'Overview' ? `${greeting}, Sharon — ${weekday}.` : tab}</h1>
+            <small className="dashboard-day">{tab === 'Overview' ? `${weekday.toUpperCase()} · ${fullDate}` : 'PRIVATE CLIENT EXPERIENCE'}</small>
+            <h1>{tab === 'Overview' ? `${greeting}, Sharon.` : tab}</h1>
             <p>Your financial world, thoughtfully connected.</p>
           </div>
           {note && <div className="notice"><span><b>Noble notification</b><br />{note}</span><button aria-label="Dismiss notification" onClick={() => setNote('')}><X /></button></div>}
