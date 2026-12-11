@@ -10,4 +10,6 @@ The demo sign-in function requires Netlify environment variables:
 - `DEMO_EMAIL`
 - `DEMO_PASSWORD_SHA256` (SHA-256 digest of the demo password)
 
+After changing these variables in Netlify, run a new production deploy for the changes to take effect.
+
 Do not commit credentials or password hashes to this repository.
