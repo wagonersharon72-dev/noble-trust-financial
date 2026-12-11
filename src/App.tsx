@@ -67,7 +67,8 @@ function Logo() {
   );
 }
 export default function App() {
-  const [user, setUser] = useState<any>(null),
+  const [today, setToday] = useState(() => new Date()),
+    [user, setUser] = useState<any>(null),
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -84,6 +85,8 @@ export default function App() {
     [file, setFile] = useState('');
   useEffect(() => {
     setLoading(false);
+    const clock = window.setInterval(() => setToday(new Date()), 60_000);
+    return () => window.clearInterval(clock);
   }, []);
   async function signIn() {
     setBusy(true);
@@ -227,15 +230,22 @@ export default function App() {
             <Menu />
           </button>
           <span>Noble Trust / {tab}</span>
+          <div className="today-label" aria-live="polite">
+            <b>{today.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()}</b>
+            <small>{today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</small>
+          </div>
           <div>
             <div className="notification-wrap">
-              <button className="notification-trigger" aria-label="Open Noble notification" onClick={() => setNotificationOpen(v => !v)}>
-                <Bell /><span>1</span>
+              <button className="notification-trigger" aria-label="Open Noble notifications" onClick={() => setNotificationOpen(v => !v)}>
+                <Bell /><span>4</span>
               </button>
               {notificationOpen && <div className="notification-popover">
-                <div className="notification-popover-head"><b>Noble notification</b><button aria-label="Close notification" onClick={() => setNotificationOpen(false)}><X /></button></div>
-                <p><b>Account restricted</b><br />Transfers and withdrawals are unavailable.</p>
-                <small>Just now</small>
+                <div className="notification-popover-head"><b>Account notifications</b><button aria-label="Close notifications" onClick={() => setNotificationOpen(false)}><X /></button></div>
+                <div className="notification-item"><b>Account restricted</b><p>Transfers and withdrawals are unavailable in this demonstration.</p><small>Account status</small></div>
+                <div className="notification-item"><b>Security reminder</b><p>Keep your sign-in details private and use a secure device.</p><small>Security</small></div>
+                <div className="notification-item"><b>Transfer services</b><p>Transfer requests are for preview only; no funds can be sent.</p><small>Service notice</small></div>
+                <div className="notification-item"><b>Daily account update</b><p>Your displayed weekday and date refresh automatically. Sample balances stay the same.</p><small>{today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</small></div>
+                <p className="disclaimer">Demonstration notifications only — these are not live bank alerts.</p>
               </div>}
             </div>
             <b>SW</b> Sharon Wagoner
