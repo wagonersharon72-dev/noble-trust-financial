@@ -69,6 +69,8 @@ function Logo() {
 export default function App() {
   const [today, setToday] = useState(() => new Date()),
     [user, setUser] = useState<any>(null),
+    [loginDevice, setLoginDevice] = useState('Unknown device'),
+    [loginBrowser, setLoginBrowser] = useState('Unknown browser'),
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -100,6 +102,8 @@ export default function App() {
       const data = await response.json();
       if (response.ok && data.valid) {
         setUser({ name: 'Sharon Wagoner', email: emailInput.trim() });
+        setLoginDevice(data.device || 'Unknown device');
+        setLoginBrowser(data.browser || 'Unknown browser');
         setPasswordInput('');
         setError('');
       } else {
@@ -237,10 +241,11 @@ export default function App() {
           <div>
             <div className="notification-wrap">
               <button className="notification-trigger" aria-label="Open Noble notifications" onClick={() => setNotificationOpen(v => !v)}>
-                <Bell /><span>4</span>
+                <Bell /><span>5</span>
               </button>
               {notificationOpen && <div className="notification-popover">
                 <div className="notification-popover-head"><b>Account notifications</b><button aria-label="Close notifications" onClick={() => setNotificationOpen(false)}><X /></button></div>
+                <div className="notification-item"><b>Login device</b><p>{loginDevice} · {loginBrowser}</p><small>Detected for this sign-in session</small></div>
                 <div className="notification-item"><b>Account restricted</b><p>Transfers and withdrawals are unavailable in this demonstration.</p><small>Account status</small></div>
                 <div className="notification-item"><b>Security reminder</b><p>Keep your sign-in details private and use a secure device.</p><small>Security</small></div>
                 <div className="notification-item"><b>Transfer services</b><p>Transfer requests are for preview only; no funds can be sent.</p><small>Service notice</small></div>
