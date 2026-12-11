@@ -167,3 +167,10 @@ button{cursor:pointer}
   .shortcuts,.activity,.accounts{padding:16px}
   .balance{padding:20px}
 }
+
+
+/* Mobile sign-in comfort and clear live weekday/date */
+.today-label{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;white-space:nowrap;color:#343944;line-height:1.2}
+.today-label b{font-size:10px;letter-spacing:1.25px;color:#bd172b}
+.today-label small{font-size:9px;color:#777e89}
+@media(max-width:760px){.demo-login-form input{font-size:16px!important;line-height:1.35;min-height:46px;-webkit-text-size-adjust:100%}.today-label{margin-left:auto;margin-right:2px}.today-label b{font-size:9px}.today-label small{font-size:8px}}
