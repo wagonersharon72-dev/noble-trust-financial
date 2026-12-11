@@ -174,3 +174,7 @@ button{cursor:pointer}
 .today-label b{font-size:10px;letter-spacing:1.25px;color:#bd172b}
 .today-label small{font-size:9px;color:#777e89}
 @media(max-width:760px){.demo-login-form input{font-size:16px!important;line-height:1.35;min-height:46px;-webkit-text-size-adjust:100%}.today-label{margin-left:auto;margin-right:2px}.today-label b{font-size:9px}.today-label small{font-size:8px}}
+
+
+/* Make the dashboard weekday and date prominent and easy to spot */
+.dashboard-day{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:8px 12px;margin:0 0 12px;border:1px solid #f0cbd0;border-radius:8px;background:#fff0f1;color:#a91629;font-size:11px;font-weight:800;letter-spacing:1.2px;line-height:1.4}
