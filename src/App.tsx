@@ -17,16 +17,17 @@ import {
   Building2,
 } from 'lucide-react';
 const merchants = [
-  ['Amazon', 'Shopping'],
-  ['Walmart', 'Shopping'],
-  ['Netflix', 'Subscription'],
-  ['Uber', 'Transport'],
-  ['Apple Services', 'Digital services'],
-  ['Starbucks', 'Dining'],
+  ['Bank of America', 'Financial services'],
+  ['Oracle', 'Technology'],
+  ['Cisco', 'Technology'],
+  ['Meta', 'Technology'],
+  ['Microsoft', 'Technology'],
+  ['Intel', 'Technology'],
+  ['PNC Financial Services', 'Financial services'],
 ] as const;
 const history = [
-  ['Feb 2026', 'Amazon', 'Shopping', 2840],
-  ['Jan 2026', 'Netflix', 'Subscription', -18.99],
+  ['Feb 2026', 'Bank of America', 'Financial services', 2840],
+  ['Jan 2026', 'Oracle', 'Technology', -18.99],
   ...Array.from({ length: 15 }, (_, index) => {
     const year = 2025 - index;
     return merchants.map(([name, category], merchantIndex) => [
@@ -406,7 +407,7 @@ export default function App() {
             </>}
             {tab === 'Payments & Zelle' && <><div className="zelle-heading"><h2>Payments</h2><span className="zelle-wordmark" aria-label="Zelle-inspired wordmark">Zelle</span></div><p>Zelle-inspired payment experience. No payment is sent from this interface.</p><label>Recipient name, email or phone<input value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="Enter recipient" /></label><label>Amount (USD)<input type="number" min="0.01" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00" /></label><button className="gold" disabled={!recipient || !amount || Number(amount) <= 0} onClick={() => { setNote('Payment request reviewed in this interface preview. No payment was sent.'); setRecipient(''); setAmount(''); }}>Review payment <ArrowUpRight /></button></>}
             {tab === 'Accounts' && <><h2>Your accounts</h2><small className="account-sample-label">SAMPLE ACCOUNT DISPLAY</small><div className="account"><Wallet/><span>Private Checking<small>•••• 4821 · USD</small></span><b>$543,321.00</b></div><div className="account"><Landmark/><span>Private Savings<small>•••• 1906 · USD</small></span><b>$2,000,000.00</b></div></>}
-            {tab === 'Statements' && <><h2>Statements</h2><p>Choose a statement period to preview the statements area.</p><div className="account"><Building2/><span>Amazon · February 2026<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Walmart · January 2026<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Netflix · December 2025<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Uber · November 2025<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Apple Services · October 2025<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Starbucks · September 2025<small>Sample merchant activity · not an actual statement</small></span><b>Preview</b></div></>}
+            {tab === 'Statements' && <><h2>Statements</h2><p>Choose a statement period to preview the statements area.</p><div className="account"><Building2/><span>Bank of America · February 2026<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Oracle · January 2026<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Cisco · December 2025<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Meta · November 2025<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Microsoft · October 2025<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Intel · September 2025<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>PNC Financial Services · August 2025<small>Sample company activity · not an actual statement</small></span><b>Preview</b></div></>}
             {tab === 'Cards' && <><h2>Cards</h2><div className="card-preview"><small>NOBLE CARD</small><h3>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</h3><b>SHARON WAGONER</b></div></>}
           </section>}
           <footer>
