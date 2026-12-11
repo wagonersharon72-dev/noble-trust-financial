@@ -86,6 +86,7 @@ export default function App() {
     [amount, setAmount] = useState(''),
     [file, setFile] = useState('');
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     setLoading(false);
     const clock = window.setInterval(() => setToday(new Date()), 60_000);
     return () => window.clearInterval(clock);
@@ -101,6 +102,7 @@ export default function App() {
       });
       const data = await response.json();
       if (response.ok && data.valid) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
         setUser({ name: 'Sharon Wagoner', email: emailInput.trim() });
         setLoginDevice(data.device || 'Unknown device');
         setLoginBrowser(data.browser || 'Unknown browser');
@@ -122,6 +124,10 @@ export default function App() {
     setTab('Overview');
     setNote('');
   }
+  const hour = today.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const weekday = today.toLocaleDateString('en-US', { weekday: 'long' });
+  const fullDate = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const rows = history.filter(
     t =>
       String(t[0]).includes(year === 'All years' ? '' : year) &&
@@ -235,8 +241,8 @@ export default function App() {
           </button>
           <span>Noble Trust / {tab}</span>
           <div className="today-label" aria-live="polite">
-            <b>{today.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()}</b>
-            <small>{today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</small>
+            <b>{weekday.toUpperCase()}</b>
+            <small>{fullDate}</small>
           </div>
           <div>
             <div className="notification-wrap">
@@ -259,7 +265,7 @@ export default function App() {
         <article>
           <div className="intro">
             <small>PRIVATE CLIENT EXPERIENCE</small>
-            <h1>{tab === 'Overview' ? 'Good morning, Sharon.' : tab}</h1>
+            <h1>{tab === 'Overview' ? `${greeting}, Sharon — ${weekday}.` : tab}</h1>
             <p>Your financial world, thoughtfully connected.</p>
           </div>
           {note && <div className="notice"><span><b>Noble notification</b><br />{note}</span><button aria-label="Dismiss notification" onClick={() => setNote('')}><X /></button></div>}
