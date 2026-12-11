@@ -264,7 +264,7 @@ export default function App() {
         </nav>
         <article>
           <div className="intro">
-            <small className="dashboard-day">{tab === 'Overview' ? `${weekday.toUpperCase()} · ${fullDate}` : 'PRIVATE CLIENT EXPERIENCE'}</small>
+            <div className="dashboard-day">{tab === 'Overview' ? `${weekday.toUpperCase()} · ${fullDate}` : 'PRIVATE CLIENT EXPERIENCE'}</div>
             <h1>{tab === 'Overview' ? `${greeting}, Sharon.` : tab}</h1>
             <p>Your financial world, thoughtfully connected.</p>
           </div>
@@ -272,7 +272,6 @@ export default function App() {
           {tab === 'Overview' && <>
           <div className="grid">
             <section className="balance">
-              <small>SIMULATED CASH BALANCE</small>
               <h2>
                 $2,543,321<span>.00</span>
               </h2>
