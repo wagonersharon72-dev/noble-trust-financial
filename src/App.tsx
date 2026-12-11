@@ -275,7 +275,6 @@ export default function App() {
               <h2>
                 $2,543,321<span>.00</span>
               </h2>
-              <p>Illustrative demo balance · Not real funds</p>
               <hr />
               <div>
                 <span>
